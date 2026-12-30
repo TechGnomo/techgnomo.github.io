@@ -2,8 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techgnomo.com/</loc>
-    <lastmod>2026-09-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/about/</loc>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/news/</loc>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/products/</loc>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/products/clearmoneypath/</loc>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/lab/</loc>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/lab/scope-checker/</loc>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/contact/</loc>
+  </url>
+  <url>
+    <loc>https://techgnomo.com/privacy/</loc>
   </url>
 </urlset>
