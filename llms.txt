@@ -1,6 +1,6 @@
 # TechGnomo
 
-> TechGnomo is a product lab in Brisbane. It builds practical digital products. ClearMoneyPath is coming in 3 weeks and is not for sale.
+> TechGnomo is a product lab in Brisbane. It builds practical digital products. ClearMoneyPath is a pay-cycle planner. Release availability has not been confirmed on this site.
 
 ## Pages
 

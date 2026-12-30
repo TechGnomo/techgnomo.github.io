@@ -4,8 +4,8 @@
   "description": "TechGnomo builds practical digital products.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f1eadc",
-  "theme_color": "#f1eadc",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
   "lang": "en-AU",
   "icons": [
     {

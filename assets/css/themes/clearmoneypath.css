@@ -15,12 +15,12 @@
   --font-product: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   /* Sand while the parent ink is still on the field, then a near-neutral
      pair so the hue can reach the slate, then the cool dusk and the navy. */
-  --field-a: #efe5d2;
-  --field-b: #e2d4bd;
-  --field-pass: #bfbdb9;
-  --field-pass-cool: #9b9fa3;
-  --field-c: #4c6075;
-  --field-d: #1d2f44;
+  --field-a: #0e141d;
+  --field-b: #131b28;
+  --field-pass: #121d2d;
+  --field-pass-cool: #111a2a;
+  --field-c: #0b1526;
+  --field-d: #081223;
 }
 
 /* The screenshots are already the product. They sit on the app's own ground

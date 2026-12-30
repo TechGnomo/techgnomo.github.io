@@ -83,7 +83,7 @@ def header(section):
     <header class="site-header">
       <div class="header-bar">
         <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a class="home-name" href="/"{home_current}>TechGnomo</a>
+          <a class="home-name" href="/"{home_current}><span class="mark" aria-hidden="true"></span>TechGnomo</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
             <span class="menu-word">Menu</span>
           </button>
@@ -116,7 +116,7 @@ def post_html(post, catalogue, level="h2"):
         level = "h2"
     when = format_when(post["datetime"])
     status = post.get("status") or ""
-    status_html = f'<p class="post-status">{html.escape(status)}</p>' if status else ""
+    status_html = f'<p class="post-status">[ {html.escape(status)} ]</p>' if status else ""
     product = catalogue.get(post.get("product") or "")
     product_html = ""
     if product and product.get("announced"):
@@ -172,7 +172,7 @@ def product_window(item, heading="h2", heading_id="", hero=False):
           <p class="actions"><a href="{html.escape(item["url"])}">See {html.escape(item["name"])}</a></p>
         </div>
         <div class="window-screen">
-          <img src="{html.escape(item["image"])}" width="{int(item["imageWidth"])}" height="{int(item["imageHeight"])}" alt="{html.escape(item["imageAlt"])}" loading="lazy" decoding="async" />
+          <img src="{html.escape(item["image"])}" width="{int(item["imageWidth"])}" height="{int(item["imageHeight"])}" alt="{html.escape(item["imageAlt"])}" loading="{'eager' if hero else 'lazy'}" decoding="async" />
         </div>
       </article>"""
 
@@ -186,10 +186,9 @@ def page(spec):
     scripts = "\n    ".join(f'<script src="{src}" defer></script>' for src in spec.get("scripts", []))
     section = spec.get("section", "")
     head_extra = ""
-    if spec.get("italic"):
-        head_extra = """
-    <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin />"""
     head_html = spec.get("head_html") or ""
+    social_image = f'<meta property="og:image" content="{ORIGIN}/assets/img/cmp-home.webp" />' if spec["url"] == "/products/clearmoneypath/" else ""
+    twitter_image = f'<meta name="twitter:image" content="{ORIGIN}/assets/img/cmp-home.webp" />' if social_image else ""
     graph = {
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -223,15 +222,15 @@ def page(spec):
     <title>{title}</title>
     <meta name="description" content="{description}" />
     <meta name="author" content="Fabio D’Anna" />
-    <meta name="theme-color" content="#f1eadc" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="color-scheme" content="dark" />
     <meta name="robots" content="{robots}" />
     <link rel="canonical" href="{canonical}" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />{head_extra}
+    <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/dm-mono-latin.woff2" as="font" type="font/woff2" crossorigin />{head_extra}
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />{head_html}
     <meta property="og:type" content="website" />
@@ -240,11 +239,11 @@ def page(spec):
     <meta property="og:title" content="{title}" />
     <meta property="og:description" content="{description}" />
     <meta property="og:url" content="{canonical}" />
-    <meta property="og:image" content="{ORIGIN}/assets/img/og-v1b.png" />
-    <meta name="twitter:card" content="summary_large_image" />
+    {social_image}
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="{title}" />
     <meta name="twitter:description" content="{description}" />
-    <meta name="twitter:image" content="{ORIGIN}/assets/img/og-v1b.png" />
+    {twitter_image}
     <script>document.documentElement.classList.replace("no-js","js");</script>
     <script type="application/ld+json">
 {jsonld}
@@ -317,7 +316,7 @@ def pages():
         "@type": "WebSite",
         "name": "TechGnomo",
         "url": ORIGIN + "/",
-        "description": "TechGnomo builds practical digital products. ClearMoneyPath is coming in 3 weeks.",
+        "description": "TechGnomo builds practical digital products. Explore ClearMoneyPath, a pay-cycle planner.",
         "publisher": {"@type": "Person", "name": "Fabio D’Anna", "url": ORIGIN + "/about/"},
     }
     scope = {
@@ -343,45 +342,37 @@ def pages():
             "path": "index.html",
             "url": "/",
             "title": "TechGnomo",
-            "description": "TechGnomo builds practical digital products. ClearMoneyPath, a pay-cycle planner, is coming in 3 weeks.",
+            "description": "TechGnomo builds practical digital products. Explore ClearMoneyPath, a pay-cycle planner.",
             "section": "home",
             "hub": True,
             "italic": True,
             "main_class": "page hub",
             "jsonld": website,
             "body": f"""
-      <div class="plate arrive">
-        <p class="mark-slot"><span class="mark" aria-hidden="true"></span></p>
-        <p class="kicker">Welcome to</p>
-        <h1 class="wordmark">TechGnomo</h1>
-        <p class="line">A workshop for practical digital products.</p>
-      </div>
-      <div class="hub-rest">
-        <p class="why">Practical products. Each one solves a specific problem. Then it ships.</p>
-        <section class="section moment" aria-labelledby="now">
+      <section class="lab-hero" aria-labelledby="lab-name">
+        <div class="lab-intro">
+          <p class="lab-label">Independent digital product lab</p>
+          <h1 id="lab-name">TechGnomo<span class="name-dot">.</span></h1>
+          <p class="lab-line">Practical software, built around real problems.</p>
+          <p class="lab-description">Products, tools and experiments. Designed to solve one thing well.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="/products/">Explore products <span aria-hidden="true">→</span></a>
+            <a class="outline-link" href="/about/">About the lab</a>
+          </div>
+        </div>
+        <div class="hero-product">
+          <p class="feature-label">Featured product</p>
           {featured}
-        </section>
+        </div>
+      </section>
+      <div class="hub-rest">
         <section class="section" aria-labelledby="build">
           <h2 id="build">What we build</h2>
           <ul class="tiles">
-            <li class="tile rise-in">
-              <p class="tile-name">Products</p>
-              <p>Each one, its own face.</p>
-            </li>
-            <li class="tile rise-in">
-              <p class="tile-name">Experiments</p>
-              <p>Tests you can <a href="/lab/">open</a>.</p>
-            </li>
-            <li class="tile rise-in">
-              <p class="tile-name">Tools</p>
-              <p>Small, when that is enough.</p>
-            </li>
+            <li class="tile"><p class="tile-name">Products</p><p>Useful software for real-world problems.</p><a class="text-link" href="/products/">Explore products →</a></li>
+            <li class="tile"><p class="tile-name">Experiments</p><p>Ideas tested in the open.</p><a class="text-link" href="/lab/">Explore the lab →</a></li>
+            <li class="tile"><p class="tile-name">Tools</p><p>Small, focused utilities for everyday work.</p><a class="text-link" href="/lab/scope-checker/">Try a tool →</a></li>
           </ul>
-        </section>
-        <section class="section next-band rise-in" aria-labelledby="next">
-          <h2 id="next">What’s next</h2>
-          <p class="next-line">ClearMoneyPath, in 3 weeks.</p>
-          <p>Nothing else is announced.</p>
         </section>
         <section class="section latest-block" aria-labelledby="latest">
           <h2 id="latest">Latest</h2>
@@ -390,7 +381,7 @@ def pages():
           </div>
           <p class="actions"><a href="/news/">All news</a></p>
         </section>
-        <p class="explore"><a href="/products/">Explore products</a></p>
+
       </div>
 """,
         },
@@ -402,9 +393,9 @@ def pages():
             "section": "about",
             "body": """
       <p class="kicker">About</p>
-      <h1>The workshop</h1>
+      <h1>Independent product lab</h1>
       <p class="lede">TechGnomo builds practical digital products. One specific problem. Then it ships.</p>
-      <p class="measure">They do not have to look like each other. TechGnomo is the workshop that connects them.</p>
+      <p class="measure">They do not have to look like each other. TechGnomo is the lab that connects them.</p>
       <section class="section founder" aria-labelledby="founder">
         <h2 id="founder">Fabio</h2>
         <div class="split">
@@ -429,8 +420,7 @@ def pages():
             "main_class": "page log",
             "body": f"""
       <div class="log-wrap">
-        <p class="kicker">News</p>
-        <h1>The log</h1>
+        <h1>News</h1>
         <p class="lede">Notes from the work, as they happen.</p>
         <div class="feed">
           {news_feed}
@@ -442,18 +432,18 @@ def pages():
             "path": "products/index.html",
             "url": "/products/",
             "title": "Products | TechGnomo",
-            "description": "Products from TechGnomo. ClearMoneyPath is coming in 3 weeks. Nothing else is announced.",
+            "description": "Products from TechGnomo. Explore ClearMoneyPath, a pay-cycle planner. Nothing else is announced.",
             "section": "products",
             "body": f"""
       <p class="kicker">TechGnomo</p>
       <h1>Products</h1>
-      <p class="lede">What the workshop is shipping, and what is still on the way. Only announced work is on this page.</p>
+      <p class="lede">An independent catalogue of announced TechGnomo products.</p>
       <div class="gallery">
         {gallery}
       </div>
       <section class="section" aria-labelledby="next">
         <h2 id="next">What’s next</h2>
-        <p class="measure">More in the workshop. Nothing else is announced.</p>
+        <p class="measure">More products will appear here when they are announced.</p>
       </section>
 """,
         },
@@ -461,7 +451,7 @@ def pages():
             "path": "products/clearmoneypath/index.html",
             "url": "/products/clearmoneypath/",
             "title": "ClearMoneyPath | TechGnomo",
-            "description": "ClearMoneyPath is a TechGnomo product: a pay-cycle planner coming in 3 weeks. Not for sale. Screens use sample data.",
+            "description": "ClearMoneyPath is a TechGnomo product: a pay-cycle planner. Screens use sample data. Release availability is not confirmed.",
             "section": "products",
             "body_open": ' data-product="clearmoneypath" data-product-theme="/assets/css/themes/clearmoneypath.css"',
             "head_html": """
@@ -482,19 +472,17 @@ def pages():
         color: #7f90a8;
       }
     </style>
-    <noscript>
-      <link rel="stylesheet" href="/assets/css/product-transition.css" />
-      <link rel="stylesheet" href="/assets/css/themes/clearmoneypath.css" />
-    </noscript>""",
+    <link rel="stylesheet" href="/assets/css/product-transition.css" />
+    <link rel="stylesheet" href="/assets/css/themes/clearmoneypath.css" />""",
             "scripts": ["/assets/js/spend-sketch.js", "/assets/js/product-transition.js"],
             "body": f"""
       <div data-stage="parent">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/products/">Products</a> <span aria-hidden="true">/</span> <span aria-current="page">ClearMoneyPath</span></nav>
       <p class="kicker">A TechGnomo product</p>
       <h1>ClearMoneyPath</h1>
-      <p class="status">Coming in 3 weeks</p>
+      <p class="status">Release date to be confirmed</p>
       <p class="lede">A pay-cycle planner for the stretch between paydays. Bills, a debt payment and savings come out first. What remains is left this cycle.</p>
-      <p class="measure">An Android beta exists. It is not a public release, and it is not on Google Play or the App Store. A web version is being built. There is nothing to buy.</p>
+      <p class="measure">The screenshots below show an earlier beta with sample data. Current release and availability details will be confirmed separately.</p>
       <p class="actions">
         <a href="#sketch-title">Try the sketch</a>
         <a href="/news/#cmp-three-weeks">Follow progress in News</a>
@@ -510,7 +498,7 @@ def pages():
 
       <section class="section" data-stage="crossover" aria-labelledby="screens">
         <h2 id="screens">Screens with sample data</h2>
-        <p class="measure quiet">From the Android beta, which is not a public release. These figures are sample data, not a person’s accounts.</p>
+        <p class="measure quiet">From an earlier Android beta. These figures are sample data, not a person’s accounts.</p>
         <div class="shots">
           <figure class="shot">
             <img src="/assets/img/cmp-home.webp" width="780" height="1688" alt="ClearMoneyPath home with sample data. Left this cycle is shown, with a line that this is general information, not personal financial advice." loading="lazy" decoding="async" />
@@ -576,9 +564,9 @@ def pages():
       <section class="section" aria-labelledby="not">
         <h2 id="not">What it is not</h2>
         <ul class="measure">
-          <li>Not for sale. No checkout, no waitlist price, no “founding licence”.</li>
+          <li>This product page has no checkout or payment form.</li>
           <li>Not financial advice, and it does not suggest loans, cards or other products.</li>
-          <li>Not a public app yet. The screens on this page use sample data.</li>
+          <li>The screens on this page use sample data. Release availability is not confirmed here.</li>
         </ul>
         <p class="actions">
           <a href="/products/">All products</a>
@@ -587,7 +575,7 @@ def pages():
         </p>
       </section>
       <section class="section" aria-labelledby="log">
-        <h2 id="log">From the log</h2>
+        <h2 id="log">Product updates</h2>
         <div class="feed">
           {cmp_log}
         </div>
@@ -930,7 +918,7 @@ def pages():
       <section class="section" aria-labelledby="work">
         <h2 id="work">Work you can inspect</h2>
         <ul>
-          <li><a href="/products/clearmoneypath/">ClearMoneyPath</a>. Coming in 3 weeks. Not for sale.</li>
+          <li><a href="/products/clearmoneypath/">ClearMoneyPath</a>. Release date to be confirmed.</li>
           <li><a href="/lab/scope-checker/">MVP Scope Checker</a>. A lab experiment, in the browser.</li>
           <li>This website.</li>
         </ul>
@@ -990,7 +978,7 @@ def pages():
             "main_class": "page page-narrow error-main",
             "body": """
       <p class="kicker">404</p>
-      <h1>This page isn’t in the workshop.</h1>
+      <h1>This page isn’t in the lab.</h1>
       <p>The address doesn’t match a TechGnomo page.</p>
       <p class="actions">
         <a href="/">Home</a>
@@ -1012,7 +1000,7 @@ def sitemap(items):
         if str(spec.get("robots", "")).startswith("noindex"):
             continue
         urls.append(
-            f"""  <url>\n    <loc>{ORIGIN}{spec["url"]}</loc>\n    <lastmod>2026-09-27</lastmod>\n  </url>"""
+            f"""  <url>\n    <loc>{ORIGIN}{spec["url"]}</loc>\n  </url>"""
         )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

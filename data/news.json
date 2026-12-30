@@ -1,16 +1,10 @@
 [
   {
-    "id": "v1-live",
-    "datetime": "2026-09-28T09:00:00+10:00",
-    "status": "SHIPPING",
-    "text": "TechGnomo V1 is live. The workshop is open."
-  },
-  {
     "id": "cmp-three-weeks",
     "datetime": "2026-09-27T13:52:00+10:00",
     "status": "TEASER",
     "product": "clearmoneypath",
-    "text": "ClearMoneyPath is coming in 3 weeks. A pay-cycle planner. Not on a store, and not for sale."
+    "text": "ClearMoneyPath was introduced as a pay-cycle planner. The initial three-week launch target has passed; a new release date has not been confirmed."
   },
   {
     "id": "cmp-rent-twice",

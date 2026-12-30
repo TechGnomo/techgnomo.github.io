@@ -6,15 +6,15 @@
     <title>News | TechGnomo</title>
     <meta name="description" content="A short TechGnomo log: build notes, fixes, and product news. Not a blog archive." />
     <meta name="author" content="Fabio D’Anna" />
-    <meta name="theme-color" content="#f1eadc" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="color-scheme" content="dark" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://techgnomo.com/news/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/dm-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <meta property="og:type" content="website" />
@@ -23,11 +23,11 @@
     <meta property="og:title" content="News | TechGnomo" />
     <meta property="og:description" content="A short TechGnomo log: build notes, fixes, and product news. Not a blog archive." />
     <meta property="og:url" content="https://techgnomo.com/news/" />
-    <meta property="og:image" content="https://techgnomo.com/assets/img/og-v1b.png" />
-    <meta name="twitter:card" content="summary_large_image" />
+    
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="News | TechGnomo" />
     <meta name="twitter:description" content="A short TechGnomo log: build notes, fixes, and product news. Not a blog archive." />
-    <meta name="twitter:image" content="https://techgnomo.com/assets/img/og-v1b.png" />
+    
     <script>document.documentElement.classList.replace("no-js","js");</script>
     <script type="application/ld+json">
 {
@@ -55,7 +55,7 @@
     <header class="site-header">
       <div class="header-bar">
         <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a class="home-name" href="/">TechGnomo</a>
+          <a class="home-name" href="/"><span class="mark" aria-hidden="true"></span>TechGnomo</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
             <span class="menu-word">Menu</span>
           </button>
@@ -70,27 +70,10 @@
     <main id="main" class="page log">
 
       <div class="log-wrap">
-        <p class="kicker">News</p>
-        <h1>The log</h1>
+        <h1>News</h1>
         <p class="lede">Notes from the work, as they happen.</p>
         <div class="feed">
           
-        <article class="post" id="v1-live" aria-labelledby="label-v1-live">
-          <div class="post-avatar" aria-hidden="true"><span class="mark"></span></div>
-          <div class="post-main">
-            <div class="post-top">
-              <h2 class="post-label" id="label-v1-live">
-                <span class="post-name">TechGnomo</span>
-                <a class="post-time" href="/news/#v1-live"><time datetime="2026-09-28T09:00:00+10:00">28 September 2026, 9:00 AM</time></a>
-              </h2>
-              <p class="post-status">SHIPPING</p>
-            </div>
-            <p class="post-text">TechGnomo V1 is live. The workshop is open.</p>
-            
-            
-          </div>
-        </article>
-
         <article class="post" id="cmp-three-weeks" aria-labelledby="label-cmp-three-weeks">
           <div class="post-avatar" aria-hidden="true"><span class="mark"></span></div>
           <div class="post-main">
@@ -99,9 +82,9 @@
                 <span class="post-name">TechGnomo</span>
                 <a class="post-time" href="/news/#cmp-three-weeks"><time datetime="2026-09-27T13:52:00+10:00">27 September 2026, 1:52 PM</time></a>
               </h2>
-              <p class="post-status">TEASER</p>
+              <p class="post-status">[ TEASER ]</p>
             </div>
-            <p class="post-text">ClearMoneyPath is coming in 3 weeks. A pay-cycle planner. Not on a store, and not for sale.</p>
+            <p class="post-text">ClearMoneyPath was introduced as a pay-cycle planner. The initial three-week launch target has passed; a new release date has not been confirmed.</p>
             
             <p class="post-product"><a class="product-chip" href="/products/clearmoneypath/" style="--chip-surface:#06101E;--chip-accent:#2D7BFF;--chip-ink:#F7FAFF"><span class="chip-swatch" aria-hidden="true"></span>ClearMoneyPath</a></p>
           </div>
@@ -115,7 +98,7 @@
                 <span class="post-name">TechGnomo</span>
                 <a class="post-time" href="/news/#cmp-rent-twice"><time datetime="2026-09-27">27 September 2026</time></a>
               </h2>
-              <p class="post-status">UPDATE</p>
+              <p class="post-status">[ UPDATE ]</p>
             </div>
             <p class="post-text">We fixed a bug that was apparently convinced rent should be paid twice. It has been dealt with. Bills were being counted twice when reserving money. Each bill’s pro-rata share is now reserved once.</p>
             
@@ -131,7 +114,7 @@
                 <span class="post-name">TechGnomo</span>
                 <a class="post-time" href="/news/#coming-soon-up"><time datetime="2026-09-27T08:04:28+10:00">27 September 2026, 8:04 AM</time></a>
               </h2>
-              <p class="post-status">UPDATE</p>
+              <p class="post-status">[ UPDATE ]</p>
             </div>
             <p class="post-text">The coming-soon page went up on techgnomo.com. It counted down to Monday, 9:00 AM Brisbane.</p>
             
@@ -147,7 +130,7 @@
                 <span class="post-name">TechGnomo</span>
                 <a class="post-time" href="/news/#retired-os"><time datetime="2026-09-26T21:28:47+00:00">27 September 2026, 7:28 AM</time></a>
               </h2>
-              <p class="post-status">UPDATE</p>
+              <p class="post-status">[ UPDATE ]</p>
             </div>
             <p class="post-text">We retired the old portfolio and the old TechGnomo OS. The public site counted down to Monday, 9:00 AM.</p>
             
