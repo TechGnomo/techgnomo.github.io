@@ -8,7 +8,7 @@ const app=getApps()[0]??initializeApp({projectId}),db=getFirestore(app),auth=get
 const email=process.env.TECHGNOMO_OWNER_EMAIL??'owner@example.test';
 const password=process.env.TECHGNOMO_SEED_PASSWORD;
 if(!password||password.length<12)throw Error('Set TECHGNOMO_SEED_PASSWORD to at least 12 characters');
-let user;try{user=await auth.getUserByEmail(email);await auth.updateUser(user.uid,{password})}catch(e){if(e.code!=='auth/user-not-found')throw e;user=await auth.createUser({email,password,emailVerified:true})}
+let user;try{user=await auth.getUserByEmail(email);await auth.updateUser(user.uid,{password,emailVerified:true})}catch(e){if(e.code!=='auth/user-not-found')throw e;user=await auth.createUser({email,password,emailVerified:true})}
 const now=Date.now();const wine={producer:'',name:'',vintage:'',country:'',region:'',appellation:'',grapes:'',style:'',alcohol:'',production:''};const notes={appearance:'',nose:'',palate:'',finish:'',overall:'',maturity:'',pairing:'',review:'',score:'',date:''};
 const project=(id,section,type,slug,category,en,it,extra={})=>({id,section,type,slug,category,tags:'',sourceLocale:'en',copies:{en,it},translationState:{en:'approved',it:'approved'},imageId:'',alt:'',status:'published',updatedAt:now,createdAt:now,publishedAt:now,projectStatus:'',technologies:'',externalUrl:'',wine:{...wine},notes:{...notes},privateNotes:'',inventoryId:'',illustrative:true,...extra});
 const cp=(title,summary,body)=>({title,summary,body});
