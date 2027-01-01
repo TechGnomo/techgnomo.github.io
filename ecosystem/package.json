@@ -13,7 +13,9 @@
     "prebuild": "node scripts/unpack-assets.mjs",
     "predev": "node scripts/unpack-assets.mjs",
     "prestart": "node scripts/unpack-assets.mjs",
-    "test:integration": "firebase emulators:exec --project demo-techgnomo --only auth,firestore,storage 'bash scripts/verify-local.sh'"
+    "test:integration": "firebase emulators:exec --project demo-techgnomo --only auth,firestore,storage 'bash scripts/verify-local.sh'",
+    "start:hosted": "next start --hostname 0.0.0.0",
+    "prestart:hosted": "node scripts/unpack-assets.mjs"
   },
   "dependencies": {
     "firebase": "^12.0.0",
