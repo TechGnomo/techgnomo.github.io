@@ -15,3 +15,5 @@ local-data/
 *.log
 public/art/*.webp
 public/fonts/*.woff2
+
+.vercel/
