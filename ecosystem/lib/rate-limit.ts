@@ -24,3 +24,9 @@ export async function reserveOwnerLoginAttempt(): Promise<boolean> {
 export async function clearOwnerLoginAttempts(): Promise<void> {
   await db().collection('loginThrottles').doc('owner').delete();
 }
+
+/** One password-reset email per two minutes, only for the configured owner. */
+export async function reservePasswordReset(): Promise<boolean> {
+ const ref=db().collection('loginThrottles').doc('password-reset');
+ return db().runTransaction(async tx=>{const now=Date.now(),r=(await tx.get(ref)).data();if(typeof r?.until==='number'&&r.until>now)return false;tx.set(ref,{until:now+120000});return true;});
+}
