@@ -50,6 +50,20 @@ try {
   await new Promise(r=>setTimeout(r,1200));await auth.revokeRefreshTokens(u.uid);
   assert.equal((await owner.get('/admin',{maxRedirects:0})).status(),307);
   pass('Staging: administrative session denied after Firebase refresh-token revocation');
+  await auth.updateUser(u.uid,{emailVerified:false});
+  const unverified=await owner.post('/api/login',{data:{email,password,locale:'it'}});assert.equal(unverified.status(),403);assert.equal((await unverified.json()).code,'VERIFY_EMAIL');
+  const emu='http://'+process.env.FIREBASE_AUTH_EMULATOR_HOST;
+  const oobs=async()=>{const r=await fetch(emu+'/emulator/v1/projects/demo-techgnomo/oobCodes');assert.equal(r.status,200);return (await r.json()).oobCodes??[]};
+  const code=(await oobs()).find(x=>x.email===email&&x.requestType==='VERIFY_EMAIL');assert(code,'Verification action code not issued');
+  const verify=await fetch(emu+'/identitytoolkit.googleapis.com/v1/accounts:update?key=demo-key',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({oobCode:code.oobCode})});assert.equal(verify.status,200,await verify.text());
+  assert.equal((await owner.post('/api/login',{data:{email,password}})).status(),200);
+  pass('Staging: new owner email verification is required and Firebase emulator action link completes sign-in');
+  const count=()=>oobs().then(rows=>rows.filter(x=>x.requestType==='PASSWORD_RESET').length);
+  const before=await count();assert.equal((await anon.post('/api/password-reset',{data:{email:'unknown@example.test'}})).status(),200);assert.equal(await count(),before);
+  assert.equal((await anon.post('/api/password-reset',{data:{email,locale:'it'}})).status(),200);assert.equal(await count(),before+1);
+  assert.equal((await anon.post('/api/password-reset',{data:{email}})).status(),200);assert.equal(await count(),before+1);
+  pass('Staging: owner password-reset action is sent to configured account only and repeated reset is throttled');
+
   await fs.writeFile('test-results/staging-checks.json',JSON.stringify({passed:checks,failed:[]},null,2));
 }catch(error){await fs.writeFile('test-results/staging-checks.json',JSON.stringify({passed:checks,failed:[String(error)]},null,2));throw error}
 finally{await db.collection('loginThrottles').doc('owner').delete().catch(()=>{});await owner.dispose();await anon.dispose();await deleteApp(app)}
