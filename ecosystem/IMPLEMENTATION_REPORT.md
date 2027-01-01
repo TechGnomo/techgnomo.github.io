@@ -29,3 +29,9 @@
 
 ## Local review
 See README.md. From the ecosystem directory, run `npm ci` and `node scripts/start-preview.mjs` (Node 24 and Java 21+). It generates isolated temporary development credentials if no .env.local exists. Do not commit/use those credentials for production.
+
+## Staging readiness checkpoint — 2 January 2027
+- In addition to the original V2 verification, the complete 18-group emulator/browser regression and the five unit tests passed again after adding fail-closed staging, deny-all Firestore client rules, verified-email checks for hosted sign-in, session revocation, and a shared Firestore owner-login throttle.
+- Five new emulator staging test groups passed: sign-in wall, authenticated bilingual navigation and dashboard, anonymous published-media denial, shared login attempt counter resistant to changes in claimed source IP, and Firebase refresh token revocation of a session.
+- Two local servers were used for regression and staging modes. Multi-instance cloud load tests, real cloud configuration, independent security review, and Firebase provider pricing/adapter compatibility at launch are not certified. A global owner throttle can cause temporary owner lockout under attack and is not a complete WAF or DoS defense.
+- Private cloud setup checklist and inactive App Hosting template added. No actual billing, cloud resources, DNS changes, or hosted backend were activated during this checkpoint. The previously approved private visual review remains unchanged.
