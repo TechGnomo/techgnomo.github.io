@@ -1,0 +1,49 @@
+# TEMPLATE ONLY: don't deploy until the owner approves billing, the
+# separate Firebase project, and the exact hosting origin. Copy to
+# apphosting.yaml in ecosystem/ when the real STAGING project is configured.
+# Do not store passwords, service account keys or real secrets in this file.
+runConfig:
+  minInstances: 0
+  maxInstances: 1
+  concurrency: 10
+  cpu: 1
+  memoryMiB: 1024
+env:
+  - variable: TECHGNOMO_PREVIEW
+    value: "1"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: TECHGNOMO_STAGING_LOCK
+    value: "1"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: TECHGNOMO_PUBLIC_LAUNCH
+    value: "0"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: FIREBASE_PROJECT_ID
+    secret: techgnomo-staging-project-id
+    availability:
+      - RUNTIME
+  - variable: FIREBASE_STORAGE_BUCKET
+    secret: techgnomo-staging-bucket
+    availability:
+      - RUNTIME
+  - variable: FIREBASE_WEB_API_KEY
+    secret: techgnomo-staging-web-api-key
+    availability:
+      - RUNTIME
+  - variable: TECHGNOMO_OWNER_EMAIL
+    secret: techgnomo-staging-owner-email
+    availability:
+      - RUNTIME
+  - variable: TECHGNOMO_SITE_ORIGIN
+    secret: techgnomo-staging-origin
+    availability:
+      - RUNTIME
+# App Hosting builds via npm run build with the framework adapter.
+# The adapter chooses a managed run command; for a self-managed Cloud Run
+# container, use npm run start:hosted (listen on 0.0.0.0 / PORT).
