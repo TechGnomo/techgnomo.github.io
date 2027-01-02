@@ -20,6 +20,7 @@ insert into auth.users values('${owner}','owner@example.test',now(),null),('${ot
 insert into auth.sessions values('${session}','${owner}',null),('${otherSession}','${other}',null);
 `);
 await db.exec(await readFile(new URL('../supabase/001_staging.sql',import.meta.url),'utf8'));
+await db.exec(await readFile(new URL('../supabase/002_owner_config_defense_in_depth.sql',import.meta.url),'utf8'));
 async function as(role,uid,email,sid){await db.exec('reset role');await db.query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:uid,email,session_id:sid})]);await db.exec('set role '+role)}
 const rpc=async(reads,writes)=>db.query('select public.tg_apply($1::jsonb,$2::jsonb)',[JSON.stringify(reads),JSON.stringify(writes)]);
 const write=(collection,id,body,op='set')=>({collection,id,body,op});

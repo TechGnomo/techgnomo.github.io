@@ -9,6 +9,7 @@ create table techgnomo_private.owner_config (
  uid uuid not null references auth.users(id),
  email text not null check(email=lower(email))
 );
+alter table techgnomo_private.owner_config enable row level security;
 revoke all on techgnomo_private.owner_config from public, anon, authenticated;
 -- Closed by default: no owner until an administrator binds one verified account.
 create function techgnomo_private.owner_allowed() returns boolean
@@ -46,7 +47,7 @@ grant select on public.tg_documents to authenticated;
 create policy tg_owner_read on public.tg_documents for select to authenticated using ((select techgnomo_private.owner_allowed()));
 -- Only the transaction RPC writes. All commands check the verified account, then
 -- serialize against one staging transaction lock and compare every read revision.
-create function public.tg_apply(reads jsonb,writes jsonb) returns void
+create function techgnomo_private.apply_changes(reads jsonb,writes jsonb) returns void
 language plpgsql security definer set search_path='' as $$
 declare r jsonb; w jsonb; current_revision bigint; current_body jsonb; part text; keys text[];
 begin
@@ -77,6 +78,13 @@ begin
   else raise exception 'Invalid write'; end if;
  end loop;
 end;
+$$;
+revoke all on function techgnomo_private.apply_changes(jsonb,jsonb) from public, anon;
+grant execute on function techgnomo_private.apply_changes(jsonb,jsonb) to authenticated;
+-- The exposed endpoint is invoker-only; privileged code lives in a private schema.
+create function public.tg_apply(reads jsonb,writes jsonb) returns void
+language sql security invoker set search_path='' as $$
+ select techgnomo_private.apply_changes(reads,writes);
 $$;
 revoke all on function public.tg_apply(jsonb,jsonb) from public, anon;
 grant execute on function public.tg_apply(jsonb,jsonb) to authenticated;
