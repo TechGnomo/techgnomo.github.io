@@ -38,3 +38,6 @@ Hosted requests fail closed by default: only a signed-in owner can view the stag
 
 ## Approved zero-extra-cost hosting path
 Use [FREE_HOSTING_RUNBOOK.md](FREE_HOSTING_RUNBOOK.md): Vercel Hobby + private Blob with Firebase Spark Auth and Firestore; no Blaze, App Hosting, paid trial or DNS changes. Hosted photo uploads refuse Firebase Storage, while local regression keeps the Storage emulator. Photos from desktop and phone are resized client-side when necessary and independently validated/re-encoded server-side under the host request cap. Workload federation is prepared for keyless Google access; real cloud credentials and deployment checks remain pending. The older App Hosting template is inactive and out of the approved free-path scope.
+
+## Supabase Free staging
+The isolated Supabase staging mode preserves the frontend and data model without Firebase federation. See [SUPABASE_STAGING.md](SUPABASE_STAGING.md) for the default-deny migration, configuration and hosted acceptance tests. This mode is intentionally always private.

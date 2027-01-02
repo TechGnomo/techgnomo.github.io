@@ -4,6 +4,9 @@ import {getFirestore} from 'firebase-admin/firestore';
 import {getAuth} from 'firebase-admin/auth';
 import {getStorage} from 'firebase-admin/storage';
 import {prepareVercelADC} from './vercel-federation';
+import {supabaseMode} from './supabase-mode';
+import {SupabaseStore} from './supabase-store';
+import type {DocumentStore} from './document-store';
 
 export const localMode=!!process.env.FIRESTORE_EMULATOR_HOST;
 export function app(){
@@ -31,6 +34,6 @@ export function app(){
   if(mode!=='adc'&&mode!=='oidc')throw Error('Unsupported Firebase credential mode');
   return initializeApp({projectId,storageBucket:process.env.FIREBASE_STORAGE_BUCKET,credential:applicationDefault()},name);
 }
-export const db=()=>getFirestore(app());
+export const db=():DocumentStore=>supabaseMode()?new SupabaseStore():getFirestore(app()) as unknown as DocumentStore;
 export const auth=()=>getAuth(app());
 export const bucket=()=>getStorage(app()).bucket();

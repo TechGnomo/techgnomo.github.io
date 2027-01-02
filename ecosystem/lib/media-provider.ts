@@ -1,5 +1,5 @@
 /** Pure storage selection and deterministic path policy, shared with tests. */
-export type MediaProvider='firebase-storage'|'vercel-blob';
+export type MediaProvider='firebase-storage'|'vercel-blob'|'supabase-storage';
 export const UPLOAD_LIMIT=3_500_000;
 export const STORED_IMAGE_LIMIT=1_000_000;
 export function mediaProvider(local:boolean,configured?:string):MediaProvider {
@@ -12,5 +12,5 @@ export function mediaProvider(local:boolean,configured?:string):MediaProvider {
 }
 export function mediaPath(provider:MediaProvider,id:string){
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Invalid media identifier');
-  return provider==='vercel-blob'?'private/'+id+'.webp':'private/'+id;
+  return provider!=='firebase-storage'?'private/'+id+'.webp':'private/'+id;
 }
